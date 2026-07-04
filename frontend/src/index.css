@@ -563,16 +563,16 @@ a:hover {
    ============================================================ */
 .glass {
   background: var(--bg-surface);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
 }
 
 .glass-card {
   background: var(--bg-surface);
-  backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-card);
@@ -588,8 +588,8 @@ a:hover {
 
 .glass-card-glow {
   background: rgba(12, 7, 28, 0.88);
-  backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
   border: 1px solid rgba(168, 85, 247, 0.22);
   border-radius: var(--r-xl);
   box-shadow: 0 0 50px rgba(168, 85, 247, 0.18), var(--shadow-xl);

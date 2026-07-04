@@ -18,7 +18,7 @@ router.post('/', auth, async (req, res) => {
         res.status(201).json(request);
     } catch (err) { 
         console.error(err.message);
-        res.status(500).send('Server Error'); 
+        res.status(500).json({ message: 'Server error' }); 
     }
 });
 
@@ -33,7 +33,7 @@ router.get('/', auth, async (req, res) => {
         res.json(requests);
     } catch (err) { 
         console.error(err.message);
-        res.status(500).send('Server Error'); 
+        res.status(500).json({ message: 'Server error' }); 
     }
 });
 
@@ -49,7 +49,7 @@ router.put('/:id', auth, async (req, res) => {
         res.json(request);
     } catch (err) { 
         console.error(err.message);
-        res.status(500).send('Server Error'); 
+        res.status(500).json({ message: 'Server error' }); 
     }
 });
 
@@ -67,7 +67,7 @@ router.post('/:id/deliver', auth, async (req, res) => {
     res.json(request);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ message: 'Server error' });
   }
 });
 
@@ -86,7 +86,7 @@ router.post('/:id/sent', auth, async (req, res) => {
       request.deliveryStatus = 'sent';
       await request.save();
       res.json(request);
-    } catch (err) { res.status(500).send('Server Error'); }
+    } catch (err) { res.status(500).json({ message: 'Server error' }); }
   });
   
   // --- NEW ROUTE 2: Mark as RECEIVED (by the Requester) ---
@@ -108,7 +108,7 @@ router.post('/:id/sent', auth, async (req, res) => {
       await Book.findByIdAndUpdate(request.bookId, { status: 'exchanged' });
   
       res.json(request);
-    } catch (err) { res.status(500).send('Server Error'); }
+    } catch (err) { res.status(500).json({ message: 'Server error' }); }
   });
   
 
@@ -129,7 +129,7 @@ router.get('/:id/contact', auth, async (req, res) => {
         res.status(403).json({ message: 'Access denied or request not accepted' });
     } catch (err) { 
         console.error(err.message);
-        res.status(500).send('Server Error'); 
+        res.status(500).json({ message: 'Server error' }); 
     }
 });
 

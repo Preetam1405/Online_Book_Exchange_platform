@@ -18,7 +18,7 @@ router.post('/', auth, upload.single('image'), async (req, res) => {
     res.status(201).json(book);
   } catch (err) {
     console.error(err);
-    res.status(500).send('Server Error');
+    res.status(500).json({ message: 'Server error' });
   }
 });
 
@@ -48,7 +48,7 @@ router.get('/', async (req, res) => {
 
   } catch (err) { 
     console.error('[BACKEND-ERROR] CRASH in /api/books GET route:', err); // DEBUG 6
-    res.status(500).send('Server Error'); 
+    res.status(500).json({ message: 'Server error' }); 
   }
 });
 
@@ -59,7 +59,7 @@ router.get('/my-books', auth, async (req, res) => {
     res.json(books);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ message: 'Server error' });
   }
 });
 
@@ -72,7 +72,7 @@ router.delete('/:id', auth, async (req, res) => {
     res.json({ msg: 'Book removed' });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ message: 'Server error' });
   }
 });
 

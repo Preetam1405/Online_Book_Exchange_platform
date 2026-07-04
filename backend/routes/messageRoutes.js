@@ -22,7 +22,7 @@ router.get('/request/:requestId', auth, async (req, res) => {
     }
     res.json(conversation);
   } catch (err) {
-    res.status(500).send('Server Error');
+    res.status(500).json({ message: 'Server error' });
   }
 });
 
@@ -34,7 +34,7 @@ router.get('/conversation/:conversationId', auth, async (req, res) => {
       .sort({ createdAt: 1 });
     res.json(messages);
   } catch (err) {
-    res.status(500).send('Server Error');
+    res.status(500).json({ message: 'Server error' });
   }
 });
 

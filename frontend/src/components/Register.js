@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { motion } from 'framer-motion';
 import { UserPlus, User, Mail, Lock, Phone, MapPin, BookOpen } from 'lucide-react';
 
 export default function Register() {
@@ -36,6 +35,7 @@ export default function Register() {
       <input
         id={id} name={name} type={type}
         placeholder={placeholder}
+        value={formData[name]}
         onChange={handleChange}
         className="form-input" required
       />
@@ -44,12 +44,7 @@ export default function Register() {
 
   return (
     <div className="auth-page">
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="auth-card register"
-      >
+      <div className="auth-card register">
         <div className="auth-icon" style={{
           background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(168,85,247,0.12))',
           border: '1px solid rgba(99,102,241,0.3)'
@@ -71,13 +66,13 @@ export default function Register() {
               <label className="form-label" htmlFor="r-city">
                 <MapPin size={11} style={{ display: 'inline', marginRight: '0.3rem', verticalAlign: 'middle' }} />City
               </label>
-              <input id="r-city" name="city" type="text" placeholder="Mumbai" onChange={handleChange} className="form-input" required />
+              <input id="r-city" name="city" type="text" placeholder="Mumbai" value={formData.city} onChange={handleChange} className="form-input" required />
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="r-state">
                 <MapPin size={11} style={{ display: 'inline', marginRight: '0.3rem', verticalAlign: 'middle' }} />State
               </label>
-              <input id="r-state" name="state" type="text" placeholder="Maharashtra" onChange={handleChange} className="form-input" required />
+              <input id="r-state" name="state" type="text" placeholder="Maharashtra" value={formData.state} onChange={handleChange} className="form-input" required />
             </div>
           </div>
 
@@ -92,7 +87,7 @@ export default function Register() {
             Already have an account? <Link to="/login" style={{ color: '#818cf8' }}>Sign in</Link>
           </p>
         </form>
-      </motion.div>
+      </div>
     </div>
   );
 }

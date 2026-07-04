@@ -108,6 +108,13 @@ export default function HeroImageCarousel() {
   /* Keyboard navigation */
   useEffect(() => {
     const handleKey = (e) => {
+      // Ignore global keys when user is typing in a form field
+      try {
+        const active = document.activeElement;
+        if (active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable)) return;
+      } catch (err) {
+        // ignore access errors
+      }
       if (e.key === 'ArrowLeft') paginate(-1);
       if (e.key === 'ArrowRight') paginate(1);
       if (e.key === ' ') { e.preventDefault(); setIsPaused(p => !p); }
